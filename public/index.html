@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizzlingo Comedy Mode</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Comedy Practice Mode</div>
+        <h1>Rizzlingo</h1>
+      </div>
+      <div class="pill" id="modelPill">AI: GPT-5 mini</div>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <template id="home-template">
+    <section class="home-screen">
+      <div class="hero card">
+        <div class="hero-copy">
+          <h2>Train stand-up, improv, and one-liners in one flow.</h2>
+          <p>Hybrid comedy practice with technique-based prompts, AI judging, and a sponsored break between rounds.</p>
+          <div class="control-row">
+            <div class="control-group">
+              <label class="eyebrow" for="difficultySelect">Difficulty</label>
+              <select id="difficultySelect" class="select">
+                <option value="easy">Easy</option>
+                <option value="standard">Standard</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="eyebrow">Mode</div>
+              <div class="mode-pill">Hybrid</div>
+            </div>
+          </div>
+        </div>
+        <button class="primary" id="beginBtn">Begin Practice</button>
+      </div>
+      <div class="system-error hidden card" id="systemError"></div>
+      <div class="grid" id="lessonGrid"></div>
+    </section>
+  </template>
+
+  <template id="practice-template">
+    <section class="practice-screen">
+      <div class="status-row card">
+        <div class="lives" id="lives"></div>
+        <div class="progress" id="progressText">Round 1</div>
+        <button class="ghost" id="homeBtn">Home</button>
+      </div>
+
+      <div class="card scenario-card">
+        <div class="eyebrow" id="roundTypeLabel">Incoming prompt</div>
+        <div class="scenario" id="scenarioText"></div>
+        <div class="context" id="scenarioContext"></div>
+        <div class="constraint-list hidden" id="constraintList"></div>
+      </div>
+
+      <div class="card">
+        <label for="replyInput" class="eyebrow">Your reply</label>
+        <textarea id="replyInput" rows="4" placeholder="Type your response..."></textarea>
+        <div class="button-row">
+          <button class="primary" id="submitBtn">Submit reply</button>
+          <button class="ghost" id="skipBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="feedback card hidden" id="feedbackCard">
+        <div class="score-row">
+          <div>
+            <div class="eyebrow">Result</div>
+            <h3 id="resultTitle"></h3>
+          </div>
+          <div class="score-badge" id="scoreBadge"></div>
+        </div>
+        <div id="resultBody" class="result-body"></div>
+        <div class="mini-grid" id="benchGrid"></div>
+
+        <div class="ad-break card hidden" id="adBreak">
+          <div class="eyebrow">Sponsored break</div>
+          <div id="adUnitHost" class="ad-slot"></div>
+          <div class="ad-note" id="adNote">Ad slot will appear here when your AdSense IDs are configured.</div>
+        </div>
+
+        <div class="button-row">
+          <button class="ghost hidden" id="explainBtn">Explanation</button>
+          <button class="primary" id="continueBtn">Continue</button>
+        </div>
+      </div>
+
+      <div class="modal hidden" id="explainModal">
+        <div class="modal-card card">
+          <div class="modal-head">
+            <h3>Explanation</h3>
+            <button class="ghost" id="closeExplainBtn">Close</button>
+          </div>
+          <div id="explainLessons"></div>
+          <div class="mini-grid" id="explainBenchGrid"></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="lesson-template">
+    <div class="lesson-detail">
+      <button class="ghost back-btn" id="backBtn">← Back</button>
+      <div class="card lesson-card">
+        <div class="eyebrow">Technique</div>
+        <h2 id="lessonTitle"></h2>
+        <p id="lessonFormula" class="formula"></p>
+        <p id="lessonExplanation"></p>
+        <div class="source-note" id="lessonSource"></div>
+        <div class="example-list">
+          <div><strong>Example:</strong> <span id="lessonExample"></span></div>
+          <div><strong>Use case:</strong> <span id="lessonUseCase"></span></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
